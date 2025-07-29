@@ -76,6 +76,8 @@
 \pdfminorversion=6
 
 %%%%% PREAMBLE %%%%%
+%
+%
 
 %%%%% Document class declaration.
 % The possible optional arguments are
@@ -105,33 +107,34 @@
 % compilation time.
 
 % Graphs
-% \usepackage{pgfplots}
-% \pgfplotsset{compat=1.15}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
 
-% Subfigures and wrapping text
-% \usepackage{subcaption}
+$for(header-includes)$
+$header-includes$
+$endfor$
 
 % Mathematics packages
 \usepackage{amsmath, amssymb, amsthm}
-%\usepackage{bm}
+\usepackage{bm}
 
 % Chemistry packages
-% \usepackage{chemfig}
-% \usepackage[version=4]{mhchem}
+\usepackage{chemfig}
+\usepackage[version=4]{mhchem}
 
 % Text hyperlinking
 % \usepackage{hyperref}
 % \hypersetup{hidelinks}
 
 % (SI) unit handling
-% \usepackage{siunitx}
+\usepackage{siunitx}
 
-%\sisetup{
-%    detect-all,
-%    math-sf=\mathrm,
-%    exponent-product=\cdot,
-%    output-decimal-marker={,} % for theses in FINNISH!
-%}
+\sisetup{
+   detect-all,
+   math-sf=\mathrm,
+   exponent-product=\cdot,
+   % output-decimal-marker={,} % for theses in FINNISH!
+}
 
 %%%%% Your commands.
 
