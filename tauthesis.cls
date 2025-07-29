@@ -34,10 +34,6 @@
 
 \newcommand{\@mainlanguage}{finnish}
 \newcommand{\@otherlanguage}{english}
-\newcommand{\@citationstyle}{numeric}
-\newcommand{\@citationsorting}{none}
-\newif\if@customcitation\@customcitationtrue
-\newif\if@apacitation\@apacitationfalse
 
 \newif\if@langenglish\@langenglishfalse
 \newif\if@taunotdraftmode\@taunotdraftmodetrue
@@ -54,25 +50,6 @@
     \@langenglishfalse
     \renewcommand{\@mainlanguage}{finnish}
     \renewcommand{\@otherlanguage}{english}
-}
-
-% Citation style selection.
-\DeclareOption{numeric}{%
-    \renewcommand{\@citationstyle}{numeric}
-}
-\DeclareOption{authoryear}{%
-    \renewcommand{\@citationstyle}{authoryear}
-    \renewcommand{\@citationsorting}{nyt}
-}
-\DeclareOption{apa}{%
-    \renewcommand{\@citationstyle}{apa}
-    \renewcommand{\@citationsorting}{nyt}
-    \@customcitationfalse
-    \@apacitationtrue
-}
-\DeclareOption{ieee}{%
-    \renewcommand{\@citationstyle}{ieee}
-    \@customcitationfalse
 }
 
 % Draft setting
@@ -220,26 +197,6 @@
 % Date and time handling
 \RequirePackage[en-GB,finnish]{datetime2}
 \DTMlangsetup[en-GB,finnish]{showdayofmonth=false}
-
-% Smart bibliography handling
-\RequirePackage
-    [backend=biber,
-    autolang=other,
-    citestyle=\@citationstyle,
-    bibstyle=\@citationstyle]{biblatex}
-
-\DefineBibliographyStrings{finnish}{%
-    bibliography = {Lähteet},
-    references = {Lähteet}
-}
-\DefineBibliographyStrings{english}{%
-    bibliography = {References},
-    references = {References}
-}
-
-\if@apacitation
-    \DeclareLanguageMapping{english}{english-apa}
-\fi
 
 % Graphics inclusion and drawing
 \RequirePackage{graphicx}

@@ -44,18 +44,6 @@
 %% do not include the latest information.
 %%%%%%%%%%%%%%%%%%
 
-%%%%% INSTRUCTIONS FOR COMPILING THE DOCUMENT %%%%%
-%% Overleaf: just click Recompile.
-%% Terminal:
-%%  1. pdflatex main.tex
-%%  2. makeindex -s main.ist -t main.glg -o main.gls main.glo
-%%  3. biber main
-%%  4. pdflatex main.tex
-%%  5. pdflatex main.tex
-%% Similar sequence of commands is also required
-%% in LaTeX specific editors.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 %%%%% METADATA %%%%%
 %% Always keep the following metadata up to date!
 %% This is important for your PDF file to comply
@@ -113,6 +101,42 @@
 $for(header-includes)$
 $header-includes$
 $endfor$
+
+$if(csl-refs)$
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+\begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+% allow citations to break across lines
+\let\@cite@ofmt\@firstofone
+% avoid brackets around text for \cite:
+\def\@biblabel#1{}
+\def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+{\begin{list}{}{%
+	\setlength{\itemindent}{0pt}
+	\setlength{\leftmargin}{0pt}
+	\setlength{\parsep}{0pt}
+	% turn on hanging indent if param 1 is 1
+	\ifodd #1
+	\setlength{\leftmargin}{\cslhangindent}
+	\setlength{\itemindent}{-1\cslhangindent}
+	\fi
+	% set entry spacing
+	\setlength{\itemsep}{#2\baselineskip}}}
+{\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+$endif$
 
 % Mathematics packages
 \usepackage{amsmath, amssymb, amsthm}
@@ -182,49 +206,6 @@ $endif$
 % Use this line if using more than one glossary.
 % Otherwise comment out.
 % \loadglsentries[symbs]{tex/sanasto2.tex}
-
-%%%%% Citation information.
-
-% Commonly used bibliography modifications.
-% Feel free to play around with them.
-
-%\ExecuteBibliographyOptions{%
-%sorting=none,
-%maxbibnames=99,
-%maxcitenames=2,
-%giveninits=true,
-%uniquename=init,
-%sortcites,
-%sortlocale=fin}
-
-%\DefineBibliographyStrings{finnish}{%
-%    in = {},
-%    pages = {s.},
-%    page = {s.}
-%}
-%\DefineBibliographyStrings{english}{%
-%    in = {},
-%    pages = {pp.},
-%    page = {p.}
-%}
-%
-%\DeclareNameAlias{sortname}{last-first}
-%\DeclareNameAlias{author}{last-first}
-
-%\DeclareFieldFormat[%
-%    article,inbook,incollection,inproceedings,
-%    patent,thesis,unpublished]{citetitle}{#1\isdot}
-%\DeclareFieldFormat[%
-%    article,inbook,incollection,inproceedings,
-%    patent,thesis,unpublished]{title}{#1\isdot}
-%\DeclareFieldFormat{pagetotal}{#1 \bibstring{page}}
-
-%\AtBeginBibliography{\renewcommand*{\makelabel}[1]{#1\hss}}
-
-%\DefineBibliographyExtras{english}{\let\finalandcomma=\empty}
-$if(bib)$
-\addbibresource{${bib}}
-$endif$
 
 \begin{document}
 
@@ -336,17 +317,6 @@ $endif$
 \mainmatter
 
 $body$
-
-%%%%% Bibliography/references.
-
-$if(bib)$
-% Print the bibliography according to the
-% information in ./tex/references.bib and
-% the in-line citations used in the body of
-% the thesis.
-% \emergencystretch=2em
-\printbibliography[heading=bibintoc]
-$endif$
 
 %%%%% Appendices.
 

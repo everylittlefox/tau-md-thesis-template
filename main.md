@@ -12,11 +12,17 @@ glossary: false
 year: 2025
 month: 8
 day: 12
+csl: cite-styles/ieee.csl
+bibliography: bib/references.bib
 ---
 
 ``` {.include}
 chapters/introduction.md
 chapters/writing-style.md
-chapters/conclusion.md
 chapters/referencing-styles.md
+chapters/conclusion.md
 ```
+
+# References
+
+<div id="refs"></div>

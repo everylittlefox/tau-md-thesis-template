@@ -128,6 +128,8 @@ should be placed in the title of the column instead of each row, if
 possible. More suggestions can be found in [@pubadvice2009].
 
 \begin{table}
+\caption{An example of evaporation conditions in two different thin film structures.}
+\label{tab:taulukkoesimerkki}
 \centering
 \begin{tabular}{c|S[table-format=3.1] S[table-format=1.2] S[table-format=2.1e-1] S[table-format=2.1] S[table-format=2.0]@{--}S[table-format=3.0] S[table-format=1.1]}
     \hline
