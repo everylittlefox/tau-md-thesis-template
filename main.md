@@ -14,12 +14,7 @@ month: 8
 day: 12
 ---
 
-# Introduction
-
-an instroduction of stuff
-
----
-
-# blessed be the flame
-
-lorem ipsum dolor sit amet
+``` {.include}
+chapters/introduction.md
+chapters/methods.md
+```
