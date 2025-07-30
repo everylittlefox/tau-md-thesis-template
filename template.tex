@@ -324,16 +324,10 @@ $body$
 % the document. Remember to introduce each
 % appendix and its content.
 
-$if(appendices)$
+$if(appendix)$
 \begin{appendices}
 
-\chapter{${appendices.title}}
-
-$if(appendices.label)$
-\label{${appendices.label}}
-$endif$
-
-\input{${appendices.path}}
+\input{${appendix}}
 
 \end{appendices}
 $endif$
