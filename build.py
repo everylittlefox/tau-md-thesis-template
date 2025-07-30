@@ -18,7 +18,7 @@ pandoc --lua-filter=include-files.lua -F pandoc-crossref {input} --template=temp
 
 if __name__ == "__main__":
   md_template = Path('./main.md')
-  build_dir = Path('./build').absolute()
+  build_dir = Path('./build')
   inflated_file = build_dir / 'inflated.md'
 
   if (not md_template.is_file()):
@@ -30,7 +30,7 @@ if __name__ == "__main__":
 
   os.mkdir('./build')
 
-  chapters = [c.absolute() for c in Path('./chapters').iterdir() if c.is_file() and c.suffix == '.md']
+  chapters = [c for c in Path('./chapters').iterdir() if c.is_file() and c.suffix == '.md']
   specials = [c for c in chapters if any([c.match(f"*.{s}.md") for s in SPECIAL_CHAPTERS])]
 
   chapters = sorted([c for c in chapters if c not in specials], key=lambda c: c.stem)
