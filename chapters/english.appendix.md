@@ -1,0 +1,3 @@
+# Example Appendix
+
+This text is intended as an example for making an appendix in this document template. A little longer one makes it look like a proper paragraph.
