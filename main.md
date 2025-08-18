@@ -3,7 +3,9 @@ title: A thesis
 author: John IN
 examiner: Benard Shaw
 abstract: {{__abstract__}}
-preface: {{__preface__}}
+preface:
+  content: {{__preface__}}
+  location: Tampere
 appendix: {{__appendix__}}
 classoption: "english,noglossary,programs"
 language: en-US

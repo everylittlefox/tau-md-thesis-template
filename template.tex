@@ -102,6 +102,7 @@ $for(header-includes)$
 $header-includes$
 $endfor$
 
+% this is needed for using pandoc's cross-ref
 $if(csl-refs)$
 % definitions for citeproc citations
 \NewDocumentCommand\citeproctext{}{}
@@ -274,7 +275,7 @@ $endif$
 % the thesis was signed in.
 $if(abstract)$ \abstract{${abstract}} $endif$
 % \otherabstract{tex/abstract.tex}
-$if(preface)$ \preface{${preface}}{} $endif$
+$if(preface)$ \preface{${preface.content}}{${preface.location}} $endif$
 
 %%%%% Table of contents.
 
